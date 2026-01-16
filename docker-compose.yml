@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database
+  db:
+    image: postgres:15-alpine
+    container_name: payment_sim_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: payment_sim
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - payment_network
+
+  # Payment authorization simulator API
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: payment_sim_app
+    environment:
+      # Environment
+      ENVIRONMENT: development
+
+      # API Settings
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      DEBUG: "true"
+
+      # Database Settings
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/payment_sim
+      DB_POOL_SIZE: 20
+      DB_MAX_OVERFLOW: 10
+
+      # Logging
+      LOG_LEVEL: INFO
+      LOG_JSON: "true"
+
+      # Simulation Parameters
+      SIMULATION_DEFAULT_TIMEOUT_MS: 5000
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount source code for hot reload in development
+      - ./src:/app/src
+      - ./api:/app/api
+      - ./db:/app/db
+      - ./analytics:/app/analytics
+      - ./jobs:/app/jobs
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - payment_network
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+
+networks:
+  payment_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

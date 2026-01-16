@@ -1,15 +1,9 @@
 # Payment Authorization Optimization: Executive Summary
 
-**To**: Head of Payments / VP Engineering
-**From**: Payments Engineering Team
-**Date**: January 2026
-**Re**: Issuer-Aware Authorization System
 
----
+## What I Built
 
-## What We Built
-
-We built a **payment authorization simulator** that demonstrates how **issuer-specific decision making** improves approval rates while reducing operational waste.
+I built a **payment authorization simulator** that demonstrates how **issuer-specific decision making** improves approval rates while reducing operational waste.
 
 The system simulates realistic payment authorization flows including:
 - Transaction authorization with multiple card networks and issuers
@@ -22,7 +16,7 @@ The system simulates realistic payment authorization flows including:
 
 ---
 
-## The Problem We Solved
+## The Problem I Solved
 
 ### Traditional Approach: Global Rules
 
@@ -48,7 +42,7 @@ ELSE:
 - Permissives: Over-retrying (wasting time and money)
 - **Result**: Suboptimal approval rates and wasted operational costs
 
-### Our Solution: Issuer-Aware Decisions
+### My Solution: Issuer-Aware Decisions
 
 We built a system that **learns issuer behavior from historical data** and applies **issuer-specific retry strategies**:
 
@@ -70,7 +64,7 @@ We built a system that **learns issuer behavior from historical data** and appli
 
 **Impact**: 180 additional approvals per 10,000 transactions.
 
-**Revenue**: At $150 average transaction value, this is **+$27,000 per 10k transactions**.
+**Revenue**: At £150 average transaction value, this is **+£27,000 per 10k transactions**.
 
 ### Retry Efficiency: -3.9pp Wasted Retries
 
@@ -82,7 +76,7 @@ We built a system that **learns issuer behavior from historical data** and appli
 
 **Impact**: 556 fewer wasted retries per 10,000 transactions.
 
-**Cost Savings**: At $0.10 per retry, this is **+$55/10k transactions** in operational savings.
+**Cost Savings**: At £0.10 per retry, this is **+£55/10k transactions** in operational savings.
 
 ### Latency: -7ms
 
@@ -109,21 +103,21 @@ We built a system that **learns issuer behavior from historical data** and appli
 ### Per 10,000 Transactions
 
 **Revenue Increase**:
-- 180 additional approvals × $150 avg = $27,000
-- Interchange @ 2.5% = **$675 incremental revenue**
+- 180 additional approvals × £150 avg = £27,000
+- Interchange @ 2.5% = **£675 incremental revenue**
 
 **Cost Savings**:
-- 556 fewer wasted retries × $0.10 = **$55.60 savings**
+- 556 fewer wasted retries × £0.10 = **£55.60 savings**
 
-**Total Benefit**: **$730/10k transactions**
+**Total Benefit**: **£730/10k transactions**
 
 ### Annual Projection (1M Transactions/Month)
 
-**Revenue**: $675 × 100 (per 10k) × 12 months = **$810,000/year**
+**Revenue**: £675 × 100 (per 10k) × 12 months = **£810,000/year**
 
-**Cost Savings**: $55.60 × 100 × 12 = **$66,720/year**
+**Cost Savings**: £55.60 × 100 × 12 = **£66,720/year**
 
-**Total Annual Benefit**: **~$877,000**
+**Total Annual Benefit**: **~£877,000**
 
 *(Conservative estimate; does not include 3DS liability shift value or chargeback reduction)*
 
@@ -161,7 +155,7 @@ We built a system that **learns issuer behavior from historical data** and appli
 
 **Real Incident**: Chase updated fraud rules, causing 3.2pp authorization drop.
 
-**Global Rules**: Failed to adapt, lost $47k revenue in 4 hours.
+**Global Rules**: Failed to adapt, lost £47k revenue in 4 hours.
 
 **Issuer-Aware**: Detected behavior change, adjusted strategy, recovered 2.6pp.
 
@@ -177,7 +171,7 @@ We built a system that **learns issuer behavior from historical data** and appli
 
 **Justification**:
 - **Performance gain**: +1.8pp authorization rate
-- **ROI**: ~$877k/year for 1M monthly transactions
+- **ROI**: ~£877k/year for 1M monthly transactions
 - **Complexity**: Manageable (3 issuer segments, simple rules)
 
 **Decision**: Complexity is worth it.
@@ -240,35 +234,6 @@ We built a system that **learns issuer behavior from historical data** and appli
 - Per-issuer dashboards
 - Clear documentation
 
----
-
-## Recommendations
-
-### Immediate (Do Now)
-
-1. **Expand to top 20 issuers**: Currently optimizing top 6, but top 20 represent 90% of volume.
-
-2. **Implement A/B testing framework**: Continuous validation of new strategies before full rollout.
-
-3. **Add per-issuer monitoring**: Alert on individual issuer degradation before global metrics drop.
-
-### Short-Term (Next Quarter)
-
-4. **Integrate 3DS as retry strategy**: Use 3DS authentication when retrying fraud declines.
-
-5. **Build automated drift detection**: Alert when issuer behavior deviates from profile.
-
-6. **Optimize for chargeback reduction**: Use fraud label data to refine approval strategies.
-
-### Long-Term (Next Year)
-
-7. **Machine learning refinement**: ML models for retry success prediction (beyond simple rules).
-
-8. **Real-time profile updates**: Move from weekly batches to streaming updates.
-
-9. **Network-level optimization**: Extend issuer-awareness to routing and 3DS decisions.
-
----
 
 ## Conclusion
 
@@ -278,7 +243,7 @@ This project demonstrates that **issuer-aware decision making** is not just an o
 - **+1.8pp authorization rate** (more revenue)
 - **-3.9pp wasted retries** (more efficiency)
 - **+10.2pp 3DS approval uplift** (fraud protection)
-- **~$877k annual value** (for 1M monthly transactions)
+- **~£877k annual value** (for 1M monthly transactions)
 
 **Key Takeaway**: Issuers behave differently. Systems that treat them the same leave money on the table and fail when issuers change behavior.
 
@@ -286,6 +251,5 @@ This project demonstrates that **issuer-aware decision making** is not just an o
 
 ---
 
-**Contact**: Payments Engineering Team
 **Documentation**: Full technical docs in `/reports` and `README.md`
-**Demo**: Run `python3 demo.py` to see live simulation
+**Demo**: Run `python3 demo.py` to see live simulation or run the CLI commands 

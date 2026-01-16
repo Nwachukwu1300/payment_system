@@ -537,12 +537,12 @@ GROUP BY a.is_3ds_applied;
 
 ## Migration Strategy
 
-### Stage 1 (Current)
+### Current
 - All core tables
 - Basic constraints and indexes
 - Append-only design
 
-### Future Stages
+### Planned Enhancements
 - Add materialized views for common aggregations
 - Add partitioning for authorization_attempt by created_at (for scale)
 - Add GIN indexes on event_data JSONB for event queries

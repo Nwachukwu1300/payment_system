@@ -153,7 +153,7 @@ if issuer_profile.risk_profile == "conservative":
     if decline_type == SOFT_DECLINE:
         retry()  # High success rate on Chase/Citi
 elif issuer_profile.risk_profile == "permissive":
-    if decline_type == SOFT_DECLINE and amount > $200:
+    if decline_type == SOFT_DECLINE and amount > £200:
         retry()  # Only high-value; low success rate otherwise
     else:
         do_not_retry()  # Waste of time on Capital One
@@ -413,7 +413,7 @@ LOGIC:
     # Permissive issuers: Avoid retries
     elif risk_profile == "permissive":
         if decline_type == SOFT_DECLINE:
-            if amount > $200 and attempt_number == 1:
+            if amount > £200 and attempt_number == 1:
                 return RETRY  # Only high-value
             else:
                 return DO_NOT_RETRY  # Low success rate (18%)

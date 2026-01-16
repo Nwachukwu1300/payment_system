@@ -105,15 +105,14 @@ async def close_db() -> None:
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     """
-    Dependency for getting database sessions in FastAPI endpoints.
+    Helper for getting database sessions in async workflows.
 
     Yields:
         AsyncSession: Database session
 
     Example:
-        @app.get("/items")
-        async def get_items(db: AsyncSession = Depends(get_db)):
-            result = await db.execute(select(Item))
+        async with factory() as session:
+            result = await session.execute(select(Item))
             return result.scalars().all()
     """
     factory = get_session_factory()

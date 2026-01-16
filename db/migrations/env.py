@@ -6,12 +6,18 @@ It handles both online (connected to DB) and offline (SQL script) migrations.
 """
 
 import asyncio
+import sys
+from pathlib import Path
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
+
+# Ensure local packages take precedence over similarly named site-packages
+project_root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(project_root))
 
 from db.base import Base
 from src.core.config import get_settings

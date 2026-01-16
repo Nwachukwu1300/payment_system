@@ -43,7 +43,7 @@ ELSE:
 
 ### Why This Failed
 
-We analyzed 10,000 historical transactions and discovered **issuers behave very differently**:
+I analyzed 10,000 historical transactions and discovered **issuers behave very differently**:
 
 | Issuer | Profile | Soft Decline Rate | Retry Success Rate | Avg Latency |
 |--------|---------|-------------------|-------------------|-------------|
@@ -79,7 +79,7 @@ We analyzed 10,000 historical transactions and discovered **issuers behave very 
 
 ### Learning Issuer Behavior
 
-We built an **issuer behavior learning engine** that analyzed historical data to create profiles:
+I built an **issuer behavior learning engine** that analyzed historical data to create profiles:
 
 ```python
 class IssuerProfile:
@@ -138,7 +138,7 @@ p95_latency: 156ms
 
 ### Issuer-Aware Decision Logic
 
-We replaced global rules with **issuer-specific strategies**:
+I replaced global rules with **issuer-specific strategies**:
 
 ```python
 def decide_retry(
@@ -301,28 +301,28 @@ def decide_retry(
 ## Financial Impact
 
 **Assumptions**:
-- Average transaction value: $150
+- Average transaction value: £150
 - Interchange rate: 2.5%
-- Retry operational cost: $0.10 per retry
+- Retry operational cost: £0.10 per retry
 
 ### Revenue Impact
 
 **Additional Approvals**: 180 transactions
-**Revenue**: 180 × $150 = $27,000
-**Interchange Fees**: $27,000 × 2.5% = **$675 additional revenue**
+**Revenue**: 180 × £150 = £27,000
+**Interchange Fees**: £27,000 × 2.5% = **£675 additional revenue**
 
 ### Cost Savings
 
 **Wasted Retries Eliminated**: 556 retries
-**Cost Savings**: 556 × $0.10 = **$55.60 per 10k transactions**
+**Cost Savings**: 556 × £0.10 = **£55.60 per 10k transactions**
 
 **Annual Savings** (assuming 1M transactions/month):
-- $55.60 × 100 (per 10k) × 12 months = **$66,720/year**
+- £55.60 × 100 (per 10k) × 12 months = **£66,720/year**
 
 ### Total Benefit
 
-**Per 10k transactions**: $675 + $55.60 = **$730.60**
-**Annual (1M transactions/month)**: ~$876,000
+**Per 10k transactions**: £675 + £55.60 = **£730.60**
+**Annual (1M transactions/month)**: ~£876,000
 
 ---
 

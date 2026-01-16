@@ -88,7 +88,6 @@ def setup_logging() -> None:
     root_logger.addHandler(console_handler)
 
     # Set specific log levels for noisy libraries
-    logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
     logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
 
 

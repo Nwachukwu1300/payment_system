@@ -338,14 +338,13 @@ async def display_next_steps():
 
     print("\n  📁 Code:")
     print("     • src/authorization/ - Authorization flow simulation")
-    print("     • src/issuers/ - Issuer behavior learning")
+    print("     • learning/ - Issuer behavior learning")
     print("     • decisions/ - Decision engine (baseline vs issuer-aware)")
     print("     • evaluation/ - Metrics and evaluation framework")
 
     print("\n  📖 Documentation:")
     print("     • README.md - Complete guided tour")
     print("     • ARCHITECTURE.md - System architecture")
-    print("     • STAGE_*_COMPLETE.md - Detailed stage documentation")
 
     print("\n  🔍 Database:")
     print("     • Explore data: psql payment_sim_demo")

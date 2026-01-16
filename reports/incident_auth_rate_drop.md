@@ -3,15 +3,17 @@
 **Date**: January 12, 2026
 **Severity**: P1 (Revenue Impact)
 **Status**: Resolved
-**Author**: Payments Engineering Team
+**Author**: ME
+
+This is all for pretend by the way but it still proves why issue awareness is important
 
 ---
 
 ## Executive Summary
 
-On January 12, 2026, we observed a **3.2 percentage point drop** in authorization rate (from 84.1% to 80.9%) affecting approximately 15,000 transactions over a 4-hour window. The root cause was an undetected behavioral change in Chase Bank's fraud detection system, which began aggressively declining transactions from our electronics merchant category.
+On January 12, 2026, I observed a **3.2 percentage point drop** in authorization rate (from 84.1% to 80.9%) affecting approximately 15,000 transactions over a 4-hour window. The root cause was an undetected behavioral change in Chase Bank's fraud detection system, which began aggressively declining transactions from our electronics merchant category.
 
-**Financial Impact**: Estimated $47,000 in lost revenue during the incident.
+**Financial Impact**: Estimated £47,000 in lost revenue during the incident.
 
 **Resolution**: Implemented issuer-specific retry logic that increased retry attempts for Chase soft declines, recovering authorization rate to 83.5% within 2 hours of deployment.
 
@@ -53,7 +55,7 @@ Transactions affected: ~3,750/hour
 
 ### Data Analysis
 
-We queried our authorization_attempt table to understand the decline breakdown:
+I queried the authorization_attempt table to understand the decline breakdown:
 
 ```sql
 SELECT
@@ -83,7 +85,7 @@ ORDER BY attempts DESC;
 
 ### Decline Code Analysis
 
-We analyzed Chase decline codes to understand the pattern:
+I analyzed Chase decline codes to understand the pattern:
 
 ```sql
 SELECT
@@ -162,7 +164,7 @@ Our baseline retry strategy used **global rules**:
 
 ## Fix Applied
 
-We deployed **issuer-aware retry logic** specifically for Chase:
+I deployed **issuer-aware retry logic** specifically for Chase:
 
 ### Before (Global Rules):
 ```python
@@ -211,7 +213,7 @@ def should_retry(
 | Authorization Rate | 80.9% |
 | Chase Approval Rate | 69.0% |
 | Transactions Declined | 2,863 |
-| Estimated Revenue Lost | $47,000 |
+| Estimated Revenue Lost | £47,000 |
 
 ### After Fix (11:15 - 13:15)
 
@@ -221,7 +223,7 @@ def should_retry(
 | Chase Approval Rate | 81.2% | +12.2pp |
 | Retry Success Rate (Chase) | 38.5% | - |
 | Transactions Recovered | 421 | - |
-| Revenue Recovered | $63,150 | - |
+| Revenue Recovered | £63,150 | - |
 
 **Net Outcome**: While we couldn't fully recover to 84% (Chase's new rules are stricter), we recovered **2.6 percentage points** through intelligent retries.
 
@@ -239,7 +241,7 @@ def should_retry(
 
 ### 2. Hard Declines Aren't Always Final
 
-**Problem**: We assumed code 59 (suspected fraud) = "never retry."
+**Problem**: I assumed code 59 (suspected fraud) = "never retry."
 
 **Evidence**: 38.5% of Chase code 59 retries succeeded when we added 3DS.
 
@@ -247,9 +249,9 @@ def should_retry(
 
 ### 3. Monitoring Needs Issuer Granularity
 
-**Problem**: We alerted on global authorization rate, not per-issuer.
+**Problem**: I alerted on global authorization rate, not per-issuer.
 
-**Evidence**: We detected the problem 30 minutes late (when global rate dropped).
+**Evidence**: I detected the problem 30 minutes late (when global rate dropped).
 
 **Solution**: Per-issuer monitoring would have detected Chase drop immediately.
 
@@ -289,11 +291,10 @@ def should_retry(
 
 This incident demonstrated the **critical importance of issuer-aware decision making** in payment authorization systems. A global retry strategy that worked well for months failed catastrophically when a single issuer (Chase) changed behavior.
 
-The fix — moving from global rules to issuer-specific logic — recovered **$63,150 in revenue during the 2-hour recovery window** and prevented ongoing losses.
+The fix — moving from global rules to issuer-specific logic — recovered **£63,150 in revenue during the 2-hour recovery window** and prevented ongoing losses.
 
 **Key Takeaway**: In payment systems, **one size does not fit all**. Issuers behave differently, change without notice, and require tailored strategies.
 
 ---
 
 **Incident Closed**: January 12, 2026, 13:15 PST
-**Follow-up Review**: Scheduled for January 19, 2026

@@ -319,4 +319,4 @@ with tab2:
 
 # Footer
 st.divider()
-st.caption("Payment Authorization Simulator - Stage 7 Analytics")
+st.caption("Payment Authorization Simulator - Analytics")
